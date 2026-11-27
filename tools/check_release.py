@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 REPO = "schwabauerbriantomas-gif/flash-attn-prebuilt-cu126-py311"
@@ -37,7 +38,7 @@ for name, doc in ((SO, readme), (WHEEL, readme + installer)):
         problems.append(f"GitHub reports no sha256 digest for {name}")
     elif digest not in doc:
         problems.append(f"{name}: published sha256 {digest} is not the one documented in the repo")
-    if a["browser_download_url"] not in doc:
+    if urllib.parse.unquote(a["browser_download_url"]) not in doc:  # GitHub returns '+' as %2B
         problems.append(f"{name}: download URL {a['browser_download_url']} not documented")
     print(f"{name}\n  size   {a['size']} bytes\n  sha256 {digest}\n  downloads so far: {a['download_count']}")
 
