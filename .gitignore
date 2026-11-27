@@ -1,2 +1,7 @@
+# Binaries live in GitHub Releases, never in git (GitHub rejects files > 100 MB anyway)
 *.so
+*.whl
+dist/
+build/
 __pycache__/
+*.pyc
